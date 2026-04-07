@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NEO BANK | Digital Trust</title>
+  <!-- Tailwind CSS CDN + Font Awesome + Google Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    body { background: #f0f4f9; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.2);
+    }
+    .page-section {
+      display: none;
+      animation: fadeInUp 0.5s ease-out forwards;
+    }
+    .page-section.active-page { display: block; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .nav-active {
+      background-color: #ff9800;
+      color: #002147;
+      border-radius: 40px;
+      font-weight: 600;
+    }
+    .nav-link { transition: all 0.2s; }
+    .nav-link:hover { color: #ff9800; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; }
+    ::-webkit-scrollbar-thumb { background: #ff9800; border-radius: 10px; }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      ring: 2px solid #ff9800;
+      border-color: #ff9800;
+    }
+    .copy-btn:active { transform: scale(0.96); }
+    .action-btn { transition: all 0.2s; }
+    .status-badge { font-size: 0.7rem; padding: 0.25rem 0.6rem; border-radius: 9999px; font-weight: 600; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- STICKY NAVBAR -->
+  <header class="sticky top-0 z-50 bg-[#002147] shadow-xl">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+      <div class="flex flex-wrap justify-between items-center py-3 md:py-4">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-full bg-[#ff9800] flex items-center justify-center shadow-md">
+            <i class="fas fa-university text-[#002147] text-sm"></i>
+          </div>
+          <span class="text-white text-xl md:text-2xl font-bold tracking-tight">NEO<span class="text-[#ff9800]">BANK</span></span>
+        </div>
+        <nav class="hidden md:flex items-center gap-1 xl:gap-2">
+          <button data-page="home" class="nav-link px-4 py-2 text-white font-medium rounded-full transition">Home</button>
+          <button data-page="services" class="nav-link px-4 py-2 text-white font-medium rounded-full transition">Services</button>
+          <button data-page="notice" class="nav-link px-4 py-2 text-white font-medium rounded-full transition">Notice</button>
+          <button data-page="contact" class="nav-link px-4 py-2 text-white font-medium rounded-full transition">Contact</button>
+          <button data-page="apply" class="ml-2 bg-[#ff9800] text-[#002147] font-bold px-5 py-2 rounded-full shadow-md hover:shadow-lg transition-all hover:bg-orange-600">Apply Now</button>
+        </nav>
+        <div class="md:hidden relative">
+          <button id="mobileMenuBtn" class="text-white text-2xl focus:outline-none"><i class="fas fa-bars"></i></button>
+          <div id="mobileMenu" class="absolute right-0 top-12 w-48 bg-[#002147] rounded-2xl shadow-2xl p-3 hidden flex-col gap-2 z-50 border border-white/20">
+            <button data-page="home" class="mobile-nav-item text-left px-4 py-2 text-white rounded-lg hover:bg-[#ff9800] hover:text-[#002147]">Home</button>
+            <button data-page="services" class="mobile-nav-item text-left px-4 py-2 text-white rounded-lg hover:bg-[#ff9800] hover:text-[#002147]">Services</button>
+            <button data-page="notice" class="mobile-nav-item text-left px-4 py-2 text-white rounded-lg hover:bg-[#ff9800] hover:text-[#002147]">Notice</button>
+            <button data-page="contact" class="mobile-nav-item text-left px-4 py-2 text-white rounded-lg hover:bg-[#ff9800] hover:text-[#002147]">Contact</button>
+            <button data-page="apply" class="mobile-nav-item text-left px-4 py-2 bg-[#ff9800] text-[#002147] font-bold rounded-lg mt-1">Apply Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-5 md:px-8 py-10 md:py-14">
+    
+    <!-- HOME -->
+    <section id="homeSection" class="page-section active-page">
+      <div class="flex flex-col lg:flex-row items-center gap-12">
+        <div class="flex-1 text-center lg:text-left">
+          <h1 class="text-4xl md:text-6xl font-extrabold text-[#002147] leading-tight">Secure & Trusted <span class="text-[#ff9800]">Digital Banking</span></h1>
+          <p class="text-lg text-gray-700 mt-5">আপনার আর্থিক ভবিষ্যৎ সুরক্ষিত, সহজ এবং স্মার্ট। আধুনিক ব্যাংকিং এখন হাতের মুঠোয়।</p>
+          <div class="mt-8 flex flex-wrap gap-4 justify-center lg:justify-start">
+            <button data-page="apply" class="bg-[#ff9800] hover:bg-orange-600 text-[#002147] font-bold py-3 px-8 rounded-full shadow-xl transition transform hover:scale-105">Apply for Account →</button>
+            <button class="border-2 border-[#002147] text-[#002147] font-semibold py-3 px-7 rounded-full hover:bg-[#002147] hover:text-white transition">Learn More</button>
+          </div>
+        </div>
+        <div class="flex-1 flex justify-center">
+          <div class="w-72 h-72 md:w-96 md:h-96 rounded-full bg-gradient-to-tr from-[#002147]/10 to-[#ff9800]/30 flex items-center justify-center backdrop-blur-sm shadow-2xl">
+            <i class="fas fa-shield-alt text-7xl text-[#ff9800]"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="servicesSection" class="page-section">
+      <h2 class="text-3xl md:text-4xl font-bold text-center text-[#002147] mb-12">Our Premium Services</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="glass-card p-6 text-center">
+          <div class="w-16 h-16 mx-auto bg-orange-100 rounded-2xl flex items-center justify-center text-3xl text-[#ff9800] mb-5"><i class="fas fa-piggy-bank"></i></div>
+          <h3 class="text-2xl font-bold text-[#002147]">Savings Account</h3>
+          <p class="text-gray-600 mt-2">High interest, zero maintenance fee & instant e-statements.</p>
+        </div>
+        <div class="glass-card p-6 text-center">
+          <div class="w-16 h-16 mx-auto bg-orange-100 rounded-2xl flex items-center justify-center text-3xl text-[#ff9800] mb-5"><i class="fas fa-bolt"></i></div>
+          <h3 class="text-2xl font-bold text-[#002147]">Quick Loans</h3>
+          <p class="text-gray-600 mt-2">Approval in 24 hours, flexible EMI, low interest rate.</p>
+        </div>
+        <div class="glass-card p-6 text-center">
+          <div class="w-16 h-16 mx-auto bg-orange-100 rounded-2xl flex items-center justify-center text-3xl text-[#ff9800] mb-5"><i class="fas fa-credit-card"></i></div>
+          <h3 class="text-2xl font-bold text-[#002147]">Digital Cards</h3>
+          <p class="text-gray-600 mt-2">Virtual & physical cards with worldwide lounge access.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTICE -->
+    <section id="noticeSection" class="page-section">
+      <div class="bg-white/70 backdrop-blur-sm rounded-3xl p-6 md:p-8 shadow-xl border-l-8 border-[#ff9800]">
+        <div class="flex items-center gap-3 mb-6">
+          <i class="fas fa-bullhorn text-2xl text-[#ff9800]"></i>
+          <h2 class="text-2xl font-bold text-[#002147]">Official Notices</h2>
+        </div>
+        <ul class="space-y-5">
+          <li class="flex flex-wrap items-center gap-3 border-b pb-3"><span class="bg-[#ff9800] text-[#002147] text-xs font-bold px-2 py-1 rounded-full">NEW</span><span class="text-gray-800">🌟 Higher interest rates on savings account from May 1st.</span></li>
+          <li class="flex flex-wrap items-center gap-3 border-b pb-3"><span class="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded-full">INFO</span><span class="text-gray-800">📢 Mobile banking app update: biometric login added.</span></li>
+          <li class="flex flex-wrap items-center gap-3"><span class="bg-green-100 text-green-800 text-xs font-bold px-2 py-1 rounded-full">ALERT</span><span class="text-gray-800">⚠️ Bank holiday on 1st May. Online services active 24/7.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contactSection" class="page-section">
+      <div class="glass-card p-8 text-center max-w-2xl mx-auto">
+        <i class="fas fa-headset text-5xl text-[#ff9800] mb-4"></i>
+        <h2 class="text-3xl font-bold text-[#002147]">24/7 Customer Support</h2>
+        <p class="text-gray-600 mt-2">We're here to help you anytime, anywhere.</p>
+        <div class="flex flex-col sm:flex-row gap-5 justify-center mt-8">
+          <a href="mailto:support@neobank.com" class="inline-flex items-center justify-center gap-2 bg-[#002147] hover:bg-[#003366] text-white font-semibold py-3 px-8 rounded-full transition shadow-md"><i class="fas fa-envelope"></i> support@neobank.com</a>
+          <a href="https://wa.me/8801912345678?text=Hello%20I%20need%20banking%20assistance" target="_blank" class="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-8 rounded-full transition shadow-md"><i class="fab fa-whatsapp"></i> WhatsApp Support</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPLY FORM (with Email + Payment) -->
+    <section id="applySection" class="page-section">
+      <div class="glass-card p-6 md:p-10">
+        <h2 class="text-3xl font-bold text-[#002147] border-b-4 border-[#ff9800] inline-block pb-2 mb-8">Open an Account</h2>
+        <form id="applicationForm" class="space-y-7">
+          <div class="grid md:grid-cols-2 gap-6">
+            <div><label class="block font-semibold text-[#002147]">Full Name *</label><input type="text" id="fullName" required class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-[#ff9800]"></div>
+            <div><label class="block font-semibold text-[#002147]">Email Address *</label><input type="email" id="email" required placeholder="you@example.com" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-[#ff9800]"></div>
+            <div><label class="block font-semibold text-[#002147]">Father's Name *</label><input type="text" id="fatherName" required class="w-full border border-gray-300 rounded-xl px-4 py-3"></div>
+            <div><label class="block font-semibold text-[#002147]">Mother's Name *</label><input type="text" id="motherName" required class="w-full border border-gray-300 rounded-xl px-4 py-3"></div>
+            <div><label class="block font-semibold text-[#002147]">Date of Birth *</label><input type="date" id="dob" required class="w-full border border-gray-300 rounded-xl px-4 py-3"></div>
+            <div><label class="block font-semibold text-[#002147]">Gender *</label><select id="gender" required class="w-full border border-gray-300 rounded-xl px-4 py-3"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+            <div><label class="block font-semibold text-[#002147]">NID Number *</label><input type="text" id="nid" required placeholder="10-17 digit NID" class="w-full border border-gray-300 rounded-xl px-4 py-3"></div>
+            <div><label class="block font-semibold text-[#002147]">Phone Number *</label><input type="tel" id="phone" required placeholder="+8801XXXXXXXXX" class="w-full border border-gray-300 rounded-xl px-4 py-3"></div>
+            <div class="md:col-span-2"><label class="block font-semibold text-[#002147]">Address *</label><textarea id="address" rows="2" required class="w-full border border-gray-300 rounded-xl px-4 py-3"></textarea></div>
+          </div>
+
+          <!-- Payment Card -->
+          <div class="bg-gradient-to-r from-orange-50 to-amber-50 rounded-2xl p-6 border-2 border-[#ff9800] shadow-lg mt-4">
+            <div class="flex flex-wrap justify-between items-center gap-4">
+              <div><p class="text-xs font-bold uppercase text-[#002147]">Processing Fee</p><p class="text-3xl font-black text-[#002147]">10,000 BDT <span class="text-sm font-normal">(~$83 USD)</span></p></div>
+              <div class="bg-white rounded-xl p-3 shadow text-center min-w-[200px]"><p class="text-xs text-gray-500">bKash Personal Number</p><div class="flex items-center justify-center gap-2 mt-1"><span class="font-mono font-bold text-[#002147]">+8801919456915</span><button type="button" id="copyBkashBtn" class="bg-[#ff9800] text-white text-xs px-3 py-1 rounded-full hover:bg-orange-700 copy-btn"><i class="fas fa-copy"></i> কপি</button></div></div>
+            </div>
+            <div class="mt-5"><label class="block font-bold text-[#002147] mb-2">Transaction ID (bKash reference) *</label><input type="text" id="transactionId" required placeholder="e.g., 8N7A2B3C" class="w-full border-2 border-gray-300 rounded-xl px-4 py-3 focus:border-[#ff9800] focus:ring-2 focus:ring-[#ff9800] transition"></div>
+          </div>
+
+          <!-- Centered Submit Button (more prominent) -->
+          <div class="flex justify-center mt-8">
+            <button type="submit" class="bg-gradient-to-r from-[#ff9800] to-orange-600 hover:from-orange-600 hover:to-[#ff9800] text-[#002147] font-extrabold py-4 px-14 rounded-full shadow-2xl transition-all transform hover:scale-105 text-xl tracking-wide w-full md:w-auto">
+              <i class="fas fa-paper-plane mr-2"></i> Submit Application
+            </button>
+          </div>
+        </form>
+        <div id="formToast" class="hidden mt-5 text-center font-medium"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#002147] text-white text-center py-6 text-sm mt-10"><p>© 2026 NEOBANK | Digital Trust & Security | Account opening fee 10,000 BDT (non-refundable)</p></footer>
+
+  <!-- PIN MODAL -->
+  <div id="pinModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] hidden items-center justify-center">
+    <div class="bg-white rounded-2xl p-8 w-96 max-w-[90%] shadow-2xl text-center">
+      <i class="fas fa-lock text-4xl text-[#ff9800] mb-3"></i>
+      <h3 class="text-2xl font-bold text-[#002147]">Admin Access</h3>
+      <p class="text-gray-500 text-sm mt-1">Enter secret PIN to open dashboard</p>
+      <input type="password" id="adminPin" placeholder="Enter PIN" class="w-full border rounded-xl px-4 py-3 mt-5 text-center text-xl tracking-widest">
+      <div class="flex gap-3 mt-6"><button id="pinSubmitBtn" class="bg-[#ff9800] text-[#002147] font-bold py-2 px-5 rounded-full flex-1">Unlock</button><button id="pinCloseBtn" class="border border-gray-400 py-2 px-5 rounded-full flex-1">Cancel</button></div>
+      <p class="text-xs text-gray-400 mt-3">Default PIN: 1234</p>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD (with Approve/Reject & Delete) -->
+  <div id="adminDashboardModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-[110] hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-7xl max-h-[90vh] rounded-3xl shadow-2xl overflow-hidden flex flex-col">
+      <div class="flex justify-between items-center p-5 bg-[#002147] text-white"><h2 class="text-2xl font-bold flex gap-2"><i class="fas fa-chart-line"></i> Master Dashboard</h2><button id="closeDashboardBtn" class="text-white text-3xl hover:text-[#ff9800]">&times;</button></div>
+      <div class="p-6 overflow-auto">
+        <!-- Stats: Total, Approved, Revenue -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-5 mb-8">
+          <div class="bg-gradient-to-br from-[#002147] to-[#003366] text-white p-5 rounded-2xl"><p class="text-sm opacity-80">Total Applicants</p><p id="totalApplicantsStat" class="text-4xl font-bold">0</p></div>
+          <div class="bg-gradient-to-br from-green-700 to-green-600 text-white p-5 rounded-2xl"><p class="text-sm opacity-80">Approved</p><p id="approvedCountStat" class="text-4xl font-bold">0</p></div>
+          <div class="bg-gradient-to-br from-blue-700 to-blue-600 text-white p-5 rounded-2xl"><p class="text-sm opacity-80">Revenue (USD)</p><p id="totalRevenueUSD" class="text-4xl font-bold">$0</p></div>
+          <div class="bg-gradient-to-br from-orange-600 to-[#ff9800] text-white p-5 rounded-2xl"><p class="text-sm opacity-80">Revenue (BDT)</p><p id="totalRevenueBDT" class="text-4xl font-bold">৳0</p></div>
+        </div>
+        <h3 class="text-xl font-bold text-[#002147] mb-3">📋 Applicant Records (Manage Status)</h3>
+        <div class="overflow-x-auto rounded-xl border">
+          <table class="min-w-full bg-white text-sm">
+            <thead class="bg-gray-100 text-[#002147]">
+              <tr><th class="p-3 text-left">Name</th><th class="p-3 text-left">Email</th><th class="p-3 text-left">NID</th><th class="p-3 text-left">Phone</th><th class="p-3 text-left">Transaction ID</th><th class="p-3 text-center">Status</th><th class="p-3 text-center">Actions</th></tr>
+            </thead>
+            <tbody id="adminTableBody"><tr><td colspan="7" class="text-center py-6 text-gray-400">No applications yet</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- DATA LAYER (LocalStorage with Status) ----------
+    let applications = [];   // each: { fullName, email, fatherName, motherName, dob, gender, nid, phone, address, transactionId, status: 'pending'/'approved'/'rejected', timestamp }
+
+    function loadApplicationsFromStorage() {
+      const stored = localStorage.getItem("neo_bank_applications_v2");
+      if (stored) {
+        applications = JSON.parse(stored);
+      } else {
+        applications = [];
+      }
+      updateAdminStatsAndTable();
+    }
+    function saveApplicationsToStorage() {
+      localStorage.setItem("neo_bank_applications_v2", JSON.stringify(applications));
+      updateAdminStatsAndTable();
+    }
+
+    function addApplication(formData) {
+      const newApp = { ...formData, status: 'pending', timestamp: new Date().toISOString() };
+      applications.unshift(newApp);
+      saveApplicationsToStorage();
+    }
+
+    function updateApplicationStatus(index, newStatus) {
+      if (applications[index]) {
+        applications[index].status = newStatus;
+        saveApplicationsToStorage();
+      }
+    }
+
+    function deleteApplication(index) {
+      if (confirm("Are you sure you want to DELETE this application?")) {
+        applications.splice(index, 1);
+        saveApplicationsToStorage();
+      }
+    }
+
+    function updateAdminStatsAndTable() {
+      const total = applications.length;
+      const approvedCount = applications.filter(app => app.status === 'approved').length;
+      const revenueBDT = total * 10000;  // all applications generate revenue regardless of status (fee collected)
+      const revenueUSD = total * 83;
+      document.getElementById("totalApplicantsStat").innerText = total;
+      document.getElementById("approvedCountStat").innerText = approvedCount;
+      document.getElementById("totalRevenueUSD").innerText = `$${revenueUSD.toLocaleString()}`;
+      document.getElementById("totalRevenueBDT").innerText = `৳${revenueBDT.toLocaleString()}`;
+      
+      const tbody = document.getElementById("adminTableBody");
+      if (!tbody) return;
+      if (applications.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="text-center py-6 text-gray-400">No applications yet</td></tr>';
+        return;
+      }
+      tbody.innerHTML = applications.map((app, idx) => {
+        let statusBadge = '';
+        if (app.status === 'pending') statusBadge = '<span class="status-badge bg-yellow-100 text-yellow-800">⏳ Pending</span>';
+        else if (app.status === 'approved') statusBadge = '<span class="status-badge bg-green-100 text-green-800">✅ Approved</span>';
+        else statusBadge = '<span class="status-badge bg-red-100 text-red-800">❌ Rejected</span>';
+        
+        let actionButtons = '';
+        if (app.status === 'pending') {
+          actionButtons = `<button class="approve-btn bg-green-500 text-white px-2 py-1 rounded text-xs mr-1 shadow hover:bg-green-600" data-index="${idx}"><i class="fas fa-check-circle"></i> Approve</button>
+                           <button class="reject-btn bg-red-400 text-white px-2 py-1 rounded text-xs mr-1 shadow hover:bg-red-600" data-index="${idx}"><i class="fas fa-times-circle"></i> Reject</button>
+                           <button class="delete-btn bg-gray-500 text-white px-2 py-1 rounded text-xs shadow hover:bg-gray-700" data-index="${idx}"><i class="fas fa-trash"></i> Delete</button>`;
+        } else {
+          actionButtons = `<button class="delete-btn bg-gray-500 text-white px-2 py-1 rounded text-xs shadow hover:bg-gray-700" data-index="${idx}"><i class="fas fa-trash"></i> Delete</button>`;
+        }
+        
+        return `<tr class="border-b hover:bg-gray-50">
+          <td class="p-3 font-medium">${escapeHtml(app.fullName)}</td>
+          <td class="p-3">${escapeHtml(app.email)}</td>
+          <td class="p-3">${escapeHtml(app.nid)}</td>
+          <td class="p-3">${escapeHtml(app.phone)}</td>
+          <td class="p-3 font-mono text-orange-700 text-xs">${escapeHtml(app.transactionId)}</td>
+          <td class="p-3 text-center">${statusBadge}</td>
+          <td class="p-3 text-center whitespace-nowrap">${actionButtons}</td>
+        </tr>`;
+      }).join('');
+      
+      // Attach event listeners for dynamic buttons
+      document.querySelectorAll('.approve-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => { const idx = parseInt(btn.getAttribute('data-index')); updateApplicationStatus(idx, 'approved'); });
+      });
+      document.querySelectorAll('.reject-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => { const idx = parseInt(btn.getAttribute('data-index')); updateApplicationStatus(idx, 'rejected'); });
+      });
+      document.querySelectorAll('.delete-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => { const idx = parseInt(btn.getAttribute('data-index')); deleteApplication(idx); });
+      });
+    }
+
+    function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+    // ---------- PAGE NAVIGATION ----------
+    const sections = {
+      home: document.getElementById('homeSection'),
+      services: document.getElementById('servicesSection'),
+      notice: document.getElementById('noticeSection'),
+      contact: document.getElementById('contactSection'),
+      apply: document.getElementById('applySection')
+    };
+    function showPage(pageId) {
+      Object.values(sections).forEach(section => { if(section) section.classList.remove('active-page'); });
+      if(sections[pageId]) sections[pageId].classList.add('active-page');
+      document.querySelectorAll('[data-page]').forEach(btn => {
+        if(btn.getAttribute('data-page') === pageId) {
+          if(btn.classList.contains('nav-link')) btn.classList.add('nav-active');
+          else btn.classList.add('bg-[#ff9800]', 'text-[#002147]');
+        } else {
+          if(btn.classList.contains('nav-link')) btn.classList.remove('nav-active');
+          else btn.classList.remove('bg-[#ff9800]', 'text-[#002147]');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('[data-page]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const pageId = btn.getAttribute('data-page');
+        if(pageId && sections[pageId]) showPage(pageId);
+        const mobileMenuDiv = document.getElementById('mobileMenu');
+        if(mobileMenuDiv) mobileMenuDiv.classList.add('hidden');
+      });
+    });
+
+    // Mobile menu
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if(mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.addEventListener('click', (event) => {
+        if(!mobileBtn.contains(event.target) && !mobileMenu.contains(event.target)) mobileMenu.classList.add('hidden');
+      });
+    }
+
+    // ---------- FORM HANDLER ----------
+    const form = document.getElementById('applicationForm');
+    const copyBtnForm = document.getElementById('copyBkashBtn');
+    const toastDiv = document.getElementById('formToast');
+    function showToast(msg, isError=false) {
+      toastDiv.textContent = msg;
+      toastDiv.className = `mt-5 text-center font-medium p-3 rounded-xl ${isError ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'}`;
+      toastDiv.classList.remove('hidden');
+      setTimeout(() => toastDiv.classList.add('hidden'), 4000);
+    }
+    if(copyBtnForm) {
+      copyBtnForm.addEventListener('click', () => {
+        navigator.clipboard.writeText('+8801919456915');
+        showToast('✅ bKash number copied: +8801919456915', false);
+      });
+    }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById('fullName')?.value.trim();
+      const email = document.getElementById('email')?.value.trim();
+      const fatherName = document.getElementById('fatherName')?.value.trim();
+      const motherName = document.getElementById('motherName')?.value.trim();
+      const dob = document.getElementById('dob')?.value;
+      const gender = document.getElementById('gender')?.value;
+      const nid = document.getElementById('nid')?.value.trim();
+      const phone = document.getElementById('phone')?.value.trim();
+      const address = document.getElementById('address')?.value.trim();
+      const transactionId = document.getElementById('transactionId')?.value.trim();
+
+      if(!fullName || !email || !fatherName || !motherName || !dob || !gender || !nid || !phone || !address || !transactionId) {
+        showToast('Please fill all required fields (*)', true);
+        return;
+      }
+      if(!email.includes('@') || !email.includes('.')) {
+        showToast('Please enter a valid email address', true);
+        return;
+      }
+      if(!phone.match(/^(\+8801|01)[0-9]{9}$/)) {
+        showToast('Please enter a valid Bangladesh phone number (e.g., 017xxxxxxxx or +8801xxxxxxxxx)', true);
+        return;
+      }
+      const newApplicant = {
+        fullName, email, fatherName, motherName, dob, gender, nid, phone, address, transactionId,
+      };
+      addApplication(newApplicant);
+      alert('🎉 Application submitted successfully! Our team will verify within 24 hours.');
+      form.reset();
+      showToast('Form reset. Thank you for choosing NEOBANK.', false);
+    });
+
+    // ---------- ADMIN PANEL: CTRL+SHIFT+K ----------
+    const pinModal = document.getElementById('pinModal');
+    const adminDashboardModal = document.getElementById('adminDashboardModal');
+    const pinInput = document.getElementById('adminPin');
+    const pinSubmit = document.getElementById('pinSubmitBtn');
+    const pinClose = document.getElementById('pinCloseBtn');
+    const closeDashboard = document.getElementById('closeDashboardBtn');
+
+    function openPinModal() { if(pinModal) { pinModal.classList.remove('hidden'); pinModal.classList.add('flex'); if(pinInput) pinInput.value = ''; } }
+    function closePinModal() { if(pinModal) { pinModal.classList.add('hidden'); pinModal.classList.remove('flex'); } }
+    function openAdminDashboard() { updateAdminStatsAndTable(); if(adminDashboardModal) { adminDashboardModal.classList.remove('hidden'); adminDashboardModal.classList.add('flex'); } }
+    function closeAdminDashboard() { if(adminDashboardModal) { adminDashboardModal.classList.add('hidden'); adminDashboardModal.classList.remove('flex'); } }
+
+    if(pinSubmit) {
+      pinSubmit.addEventListener('click', () => {
+        if(pinInput?.value === '1234') { closePinModal(); openAdminDashboard(); }
+        else { alert('❌ Invalid PIN! Access denied.'); if(pinInput) pinInput.value = ''; }
+      });
+    }
+    if(pinClose) pinClose.addEventListener('click', closePinModal);
+    if(closeDashboard) closeDashboard.addEventListener('click', closeAdminDashboard);
+    window.addEventListener('keydown', (e) => {
+      if(e.ctrlKey && e.shiftKey && (e.key === 'K' || e.key === 'k')) { e.preventDefault(); openPinModal(); }
+      if(e.key === 'Escape' && adminDashboardModal && !adminDashboardModal.classList.contains('hidden')) closeAdminDashboard();
+    });
+    if(adminDashboardModal) adminDashboardModal.addEventListener('click', (e) => { if(e.target === adminDashboardModal) closeAdminDashboard(); });
+    if(pinModal) pinModal.addEventListener('click', (e) => { if(e.target === pinModal) closePinModal(); });
+
+    // Initialize
+    loadApplicationsFromStorage();
+    showPage('home');
+  </script>
+</body>
+</html>
